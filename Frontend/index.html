@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Bus Management System</h1>
+        <p>Manage your buses easily</p>
+    </header>
+
+    <main class="container">
+
+        <section class="form-section">
+            <h2 id="formTitle">Add New Bus</h2>
+
+            <form id="busForm">
+
+                <input type="hidden" id="busId">
+
+                <div class="form-grid">
+
+                    <input type="text" id="busNumber"
+                        placeholder="Bus Number" required>
+
+                    <input type="text" id="registrationNumber"
+                        placeholder="Registration Number" required>
+
+                    <input type="text" id="driverName"
+                        placeholder="Driver Name" required>
+
+                    <input type="tel" id="driverPhone"
+                        placeholder="Driver Phone" required>
+
+                    <input type="text" id="routeName"
+                        placeholder="Route Name" required>
+
+                    <input type="number" id="seatingCapacity"
+                        placeholder="Seating Capacity" required>
+
+                    <select id="fuelType" required>
+                        <option value="">Select Fuel Type</option>
+                        <option value="Diesel">Diesel</option>
+                        <option value="Petrol">Petrol</option>
+                        <option value="CNG">CNG</option>
+                        <option value="Electric">Electric</option>
+                    </select>
+
+                    <select id="busStatus" required>
+                        <option value="">Select Bus Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+
+                </div>
+
+                <div class="buttons">
+                    <button type="submit" id="submitBtn">
+                        Add Bus
+                    </button>
+
+                    <button type="button" class="cancel-btn"
+                        id="cancelBtn" onclick="resetForm()">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="search-section">
+            <h2>Search Bus</h2>
+
+            <div class="search-box">
+                <input type="number" id="searchId"
+                    placeholder="Enter Bus ID">
+
+                <button onclick="searchBus()">Search</button>
+                <button class="show-all-btn" onclick="loadBuses()">
+                    Show All
+                </button>
+            </div>
+
+            <p id="message"></p>
+        </section>
+
+        <section class="table-section">
+            <h2>Bus Details</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bus ID</th>
+                            <th>Bus Number</th>
+                            <th>Registration</th>
+                            <th>Driver Name</th>
+                            <th>Phone</th>
+                            <th>Route</th>
+                            <th>Seats</th>
+                            <th>Fuel</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="busTable">
+                        <tr>
+                            <td colspan="10">Loading buses...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Bus Management System | Spring Boot + MySQL</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
